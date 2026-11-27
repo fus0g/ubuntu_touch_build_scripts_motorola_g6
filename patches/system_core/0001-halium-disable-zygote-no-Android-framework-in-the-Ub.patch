@@ -1,0 +1,44 @@
+From c104869eb490aee86524d2a716e9a3be15e30306 Mon Sep 17 00:00:00 2001
+From: Prabhat Maurya <prabhat15@zohomail.in>
+Date: Fri, 27 Nov 2026 00:32:21 +0530
+Subject: [PATCH] (halium) disable zygote: no Android framework in the Ubuntu
+ Touch container
+
+Change-Id: I3cfb0eebd86493a23d18c0602db23616a96e2912
+---
+ rootdir/init.zygote32.rc    | 2 +-
+ rootdir/init.zygote64_32.rc | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/rootdir/init.zygote32.rc b/rootdir/init.zygote32.rc
+index e827cf5..0df58d5 100644
+--- a/rootdir/init.zygote32.rc
++++ b/rootdir/init.zygote32.rc
+@@ -1,4 +1,4 @@
+-service zygote /system/bin/app_process -Xzygote /system/bin --zygote --start-system-server
++service zygote /system/bin/app_process_HYBRIS_DISABLED -Xzygote /system/bin --zygote --start-system-server
+     class main
+     priority -20
+     user root
+diff --git a/rootdir/init.zygote64_32.rc b/rootdir/init.zygote64_32.rc
+index fb9e99b..b0abba6 100644
+--- a/rootdir/init.zygote64_32.rc
++++ b/rootdir/init.zygote64_32.rc
+@@ -1,4 +1,4 @@
+-service zygote /system/bin/app_process64 -Xzygote /system/bin --zygote --start-system-server --socket-name=zygote
++service zygote /system/bin/app_process64_HYBRIS_DISABLED -Xzygote /system/bin --zygote --start-system-server --socket-name=zygote
+     class main
+     priority -20
+     user root
+@@ -14,7 +14,7 @@ service zygote /system/bin/app_process64 -Xzygote /system/bin --zygote --start-s
+     onrestart restart wificond
+     task_profiles ProcessCapacityHigh MaxPerformance
+ 
+-service zygote_secondary /system/bin/app_process32 -Xzygote /system/bin --zygote --socket-name=zygote_secondary --enable-lazy-preload
++service zygote_secondary /system/bin/app_process32_HYBRIS_DISABLED -Xzygote /system/bin --zygote --socket-name=zygote_secondary --enable-lazy-preload
+     class main
+     priority -20
+     user root
+-- 
+2.56.1
+

@@ -1,0 +1,2 @@
+# Moto G6 (ali): let the flashlight indicator (user session) drive the torch LEDs
+SUBSYSTEM=="leds", ACTION=="add", KERNEL=="led:torch_*|led:flash_*|led:switch|torch-light*", RUN+="/bin/sh -c 'chmod 0666 /sys%p/brightness'"

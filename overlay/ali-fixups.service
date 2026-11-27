@@ -1,0 +1,7 @@
+[Unit]
+Description=Moto G6 (ali) Halium fix-ups: routing and Wi-Fi
+After=lxc-android-config.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /etc/systemd/system/ali-fixups.sh

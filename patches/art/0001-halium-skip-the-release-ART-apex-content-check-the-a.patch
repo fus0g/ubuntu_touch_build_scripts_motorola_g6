@@ -1,0 +1,31 @@
+From 337d8e3b0f6aac4bc995bad1b11461a80ed7387c Mon Sep 17 00:00:00 2001
+From: Prabhat Maurya <prabhat15@zohomail.in>
+Date: Thu, 26 Nov 2026 21:06:51 +0530
+Subject: [PATCH] (halium) skip the release ART apex content check: the apex is
+ minimized
+
+Change-Id: I348f3f2aed44bc3babe7c7e5885ed7d30787bcb7
+---
+ build/apex/Android.bp | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/build/apex/Android.bp b/build/apex/Android.bp
+index 3b3b778..9d9452e 100644
+--- a/build/apex/Android.bp
++++ b/build/apex/Android.bp
+@@ -422,10 +422,8 @@ genrule {
+     name: "art-check-release-apex-gen",
+     defaults: ["art-check-apex-gen-defaults"],
+     srcs: [":com.android.art.release"],
+-    cmd: art_check_apex_gen_stem +
+-        " --flavor release" +
+-        " $(in)" +
+-        " && touch $(out)",
++    // Halium: the ART apex is minimized (see hybris-patches), so the content check cannot pass
++    cmd: "touch $(out)",
+     out: ["art-check-release-apex-gen.dummy"],
+ }
+ 
+-- 
+2.56.1
+

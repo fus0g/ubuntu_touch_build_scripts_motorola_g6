@@ -1,0 +1,24 @@
+From cf3799e6385362dfe366af775dd4d5580d2f36a5 Mon Sep 17 00:00:00 2001
+From: Prabhat Maurya <prabhat15@zohomail.in>
+Date: Thu, 26 Nov 2026 23:25:40 +0530
+Subject: [PATCH] (halium) disable surfaceflinger: Ubuntu Touch's compositor
+ owns the HWC composer
+
+Change-Id: I5f16d88e9287419464562b8a3a30c0f19f514ce2
+---
+ services/surfaceflinger/surfaceflinger.rc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/services/surfaceflinger/surfaceflinger.rc b/services/surfaceflinger/surfaceflinger.rc
+index 575e70d..b03721d 100644
+--- a/services/surfaceflinger/surfaceflinger.rc
++++ b/services/surfaceflinger/surfaceflinger.rc
+@@ -1,4 +1,4 @@
+-service surfaceflinger /system/bin/surfaceflinger
++service surfaceflinger /system/bin/surfaceflinger_HYBRIS_DISABLED
+     class core animation
+     user system
+     group graphics drmrpc readproc
+-- 
+2.56.1
+

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run ali-fixups two minutes after boot
+
+[Timer]
+OnBootSec=120
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target
